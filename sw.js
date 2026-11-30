@@ -1,4 +1,4 @@
-const C='odimbu-v12',S=["./", "./index.html", "./manifest.webmanifest", "./odimbu-logo.png", "./odimbu-icon.png", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./favicon.ico", "./bling-logo.png", "./odimbu-ui.css", "./icones.js", "./profil.js", "./artistes.js", "./commerce.js", "./accueil.js", "./lecteur.js", "./beatmakers.js", "./abonnements.js", "./pros.js", "./billets.js", "./distrib.js", "./communaute.js", "./plateforme.js"];
+const C='odimbu-v13',S=["./", "./index.html", "./manifest.webmanifest", "./odimbu-logo.png", "./odimbu-icon.png", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./favicon.ico", "./bling-logo.png", "./icones.js", "./profil.js", "./artistes.js", "./commerce.js", "./accueil.js", "./lecteur.js", "./beatmakers.js", "./abonnements.js", "./pros.js", "./billets.js", "./distrib.js", "./communaute.js", "./plateforme.js", "./navigation.js"];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(S)))});
 self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
 self.addEventListener('fetch',e=>{
