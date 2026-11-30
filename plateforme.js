@@ -1,4 +1,4 @@
-/* BLING MONEY MUSIC V2 - Partie 3 : classements, records, awards, promotion, publicité, pilotage */
+/* ODIMBU V2 - Partie 3 : classements, records, awards, promotion, publicité, pilotage */
 (()=>{
 const E=esc;
 const F=n=>Number(n||0).toLocaleString('fr-FR')+' FCFA';
@@ -26,10 +26,10 @@ views.charts=async v=>{
  if(chK==='tracks'&&rows.length){const {data}=await SB.from('tracks').select(QS).in('id',rows.map(r=>r.track_id));const m={};(data||[]).forEach(t=>m[t.id]=norm(t));
   L.ch=[];rows.forEach(r=>{const t=m[r.track_id];if(t){idx[r.track_id]=L.ch.length;L.ch.push(t);T[t.id]=t}})}
  const seg=(a,k,cur)=>a.map(([x,n])=>`<button data-${k}="${x}" class="${String(cur)===String(x)?'on':''}">${n}</button>`).join('');
- v.innerHTML=`<h2>🏆 BLING CHARTS</h2><div class="seg">${seg([['tracks','Chansons'],['albums','Albums'],['artists','Artistes']],'chk',chK)}</div><div class="seg">${seg([[7,'Semaine'],[30,'Mois'],['all','Toujours']],'chp',chP===null?'all':chP)}</div>
+ v.innerHTML=`<h2>🏆 Classements</h2><div class="seg">${seg([['tracks','Chansons'],['albums','Albums'],['artists','Artistes']],'chk',chK)}</div><div class="seg">${seg([[7,'Semaine'],[30,'Mois'],['all','Toujours']],'chp',chP===null?'all':chP)}</div>
  <p class="m" style="font-size:12px">Classement selon les écoutes validées (30 secondes minimum, un compte connecté, protections anti-bots).</p>`+
  (rows.map(r=>`<div class="row" ${idx[r.track_id]!=null?`data-play="ch:${idx[r.track_id]}"`:''}><b style="width:30px;color:var(--g)">${r.pos}</b><div class="cv">${(r.cover_url||r.photo_url)?`<img src="${E(r.cover_url||r.photo_url)}" loading="lazy" alt="" onerror="this.remove()">`:''}</div><div class="tx"><b>${E(r.title||r.name)}</b><span>${E(r.artist||'')}</span></div><span class="du">${N(r.listens)} écoutes</span></div>`).join('')||'<p class="m">Le classement se remplit au fil des écoutes validées. Aucune écoute validée pour l’instant.</p>')+
- `<h2>BLING RECORDS</h2>`+((cr.data||[]).map(c=>`<div class="row"><div class="tx"><b>${RL[c.level][0]} ${RL[c.level][1]} · ${E(c.tracks?.title)}</b><span>${E(c.tracks?.artists?.name)} · ${N(c.listens)} écoutes validées</span></div></div>`).join('')||'<p class="m">Aucun titre certifié pour l’instant.</p>')+
+ `<h2>Records</h2>`+((cr.data||[]).map(c=>`<div class="row"><div class="tx"><b>${RL[c.level][0]} ${RL[c.level][1]} · ${E(c.tracks?.title)}</b><span>${E(c.tracks?.artists?.name)} · ${N(c.listens)} écoutes validées</span></div></div>`).join('')||'<p class="m">Aucun titre certifié pour l’instant.</p>')+
  (isAdm()?'<button class="btn s" data-refcert>Actualiser les certifications</button>':'');
  v.onclick=async e=>{const b=e.target.closest('[data-chk],[data-chp],[data-refcert]');if(!b)return;const d=b.dataset;
   if(d.chk){chK=d.chk;return render()}if(d.chp){chP=d.chp==='all'?null:+d.chp;return render()}
@@ -75,9 +75,9 @@ async function promoHtml(){const t=today(),{data}=await SB.from('promos').select
  const ids=data.filter(p=>p.track_id).map(p=>p.track_id),m={};
  if(ids.length){const r=await SB.from('tracks').select(QS).in('id',ids);(r.data||[]).forEach(x=>m[x.id]=norm(x))}
  L.promo=[];const KN={poster:'À l’affiche',artist_week:'Artiste de la semaine',release_week:'Sortie de la semaine'};
- return `<h2>BLING PROMO</h2><div class="hs">${data.map(p=>{const tr=m[p.track_id];let at='';if(tr){T[tr.id]=tr;at=`data-play="promo:${L.promo.length}"`;L.promo.push(tr)}else if(p.link_url)at=`data-adlink="${E(p.link_url)}"`;
+ return `<h2>Promotion</h2><div class="hs">${data.map(p=>{const tr=m[p.track_id];let at='';if(tr){T[tr.id]=tr;at=`data-play="promo:${L.promo.length}"`;L.promo.push(tr)}else if(p.link_url)at=`data-adlink="${E(p.link_url)}"`;
   return `<div class="card" ${at}><div class="cv">${p.image_url?`<img src="${E(p.image_url)}" loading="lazy" alt="" onerror="this.remove()">`:''}</div><b>${E(p.title)}</b><span>${KN[p.kind]}${p.subtitle?' · '+E(p.subtitle):''}</span></div>`}).join('')}</div>`}
-const TILES='<div class="tl"><div class="tile" data-go="charts"><b>🏆 Classements</b><span>Top 50, albums, artistes, records</span></div><div class="tile" data-go="awards"><b>🏅 BLING AWARDS</b><span>Votes et récompenses</span></div><div class="tile" data-go="pros"><b>🤝 Professionnels</b><span>Labels, studios, producteurs</span></div><div class="tile" data-go="feed"><b>💬 Communauté</b><span>Publications et actualités</span></div></div>';
+const TILES='<div class="chips ql">'+[['charts','trophy','Classements'],['awards','award','BLING AWARDS'],['concerts','calendar','Concerts'],['feed','message','Communauté'],['pros','building','Professionnels']].map(([g,i,t])=>`<button data-go="${g}">${ic(i)}${t}</button>`).join('')+'</div>';
 const oh=views.home;views.home=async v=>{await oh(v);try{const [p,a]=await Promise.all([promoHtml(),adHtml('home_banner')]);const html=TILES+a+p,hero=v.querySelector('#hero');if(hero)hero.insertAdjacentHTML('afterend',html);else v.insertAdjacentHTML('afterbegin',html)}catch(e){}};
 const ox=views.explore;views.explore=async v=>{await ox(v);try{v.insertAdjacentHTML('afterbegin',await adHtml('explore_banner'))}catch(e){}};
 $('#shop').insertAdjacentHTML('beforebegin','<div id="adp"></div>');
@@ -91,7 +91,7 @@ views.ads=async v=>{
   SB.from('ad_campaigns').select('id,company,title,starts_on,ends_on,price_fcfa,status,note').eq('advertiser_id',user.id).order('created_at',{ascending:false}),
   isMod()?SB.from('ad_campaigns').select('*,ad_slots(name)').eq('status','pending').order('created_at'):{data:[]}]);
  const SL={};(sl.data||[]).forEach(s=>SL[s.id]=s);const SS={pending:'En attente de validation',approved:'Validée',rejected:'Refusée (remboursée)'};
- v.innerHTML=`<h2>Publicité sur BLING MONEY MUSIC</h2><p class="m">Présente ton entreprise aux auditeurs. Paiement avec ton portefeuille ; la publicité est validée par l’équipe, et remboursée si elle est refusée.</p>
+ v.innerHTML=`<h2>Publicité sur ODIMBU</h2><p class="m">Présente ton entreprise aux auditeurs. Paiement avec ton portefeuille ; la publicité est validée par l’équipe, et remboursée si elle est refusée.</p>
  <select id="as">${(sl.data||[]).map(s=>`<option value="${s.id}">${E(s.name)} · ${F(s.price_week_fcfa)} / semaine</option>`).join('')}</select><input id="ac" placeholder="Nom de l’entreprise"><input id="at" placeholder="Titre de la publicité"><input id="al" placeholder="Lien (site, WhatsApp…)"><p class="m">Image (bannière)</p><input id="ai" type="file" accept="image/*"><p class="m">Début</p><input id="ad" type="date" min="${today()}" value="${today()}"><select id="aw">${[1,2,4,8,12].map(w=>`<option value="${w}">${w} semaine(s)</option>`).join('')}</select><button class="btn" data-abuy>Réserver et payer</button>
  <h2>Mes campagnes</h2>${(mine.data||[]).map(c=>`<div class="row"><div class="tx"><b>${E(c.company)} · ${E(c.title)}</b><span>${c.starts_on} → ${c.ends_on} · ${F(c.price_fcfa)} · ${SS[c.status]}${c.note?' ('+E(c.note)+')':''}</span></div></div>`).join('')||'<p class="m">Aucune campagne.</p>'}
  ${(pend.data||[]).length?`<h2>Publicités à valider</h2>${pend.data.map(c=>`<div class="tile" style="margin:8px 0">${c.image_url?`<img src="${E(c.image_url)}" alt="" style="width:100%">`:''}<b>${E(c.company)} · ${E(c.title)}</b><span style="white-space:normal">${E(c.ad_slots?.name)} · ${c.starts_on} → ${c.ends_on} · ${F(c.price_fcfa)}</span><div class="seg"><button data-arev="${c.id}|1">Valider</button><button data-arev="${c.id}|0">Refuser</button></div></div>`).join('')}`:''}`;
@@ -108,7 +108,7 @@ views.promoadmin=async v=>{
  if(!isMod()){v.innerHTML='<p class="m">Accès réservé.</p>';return}
  const [ar,pm]=await Promise.all([SB.from('artists').select('id,name').eq('status','approved').order('name'),SB.from('promos').select('*').order('created_at',{ascending:false}).limit(20)]);
  const end=new Date(Date.now()+6*864e5).toISOString().slice(0,10);
- v.innerHTML=`<h2>BLING PROMO</h2><select id="pk"><option value="poster">Affiche de la semaine</option><option value="artist_week">Artiste de la semaine</option><option value="release_week">Sortie musicale de la semaine</option></select><input id="pt" placeholder="Titre"><input id="ps" placeholder="Sous-titre (facultatif)"><select id="pa"><option value="">Artiste lié (facultatif)</option>${(ar.data||[]).map(a=>`<option value="${a.id}">${E(a.name)}</option>`).join('')}</select><input id="pl" placeholder="Lien (facultatif)"><p class="m">Image</p><input id="pi" type="file" accept="image/*"><p class="m">Du</p><input id="p1" type="date" value="${today()}"><p class="m">Au</p><input id="p2" type="date" value="${end}"><button class="btn" data-padd>Publier</button>
+ v.innerHTML=`<h2>Promotion</h2><select id="pk"><option value="poster">Affiche de la semaine</option><option value="artist_week">Artiste de la semaine</option><option value="release_week">Sortie musicale de la semaine</option></select><input id="pt" placeholder="Titre"><input id="ps" placeholder="Sous-titre (facultatif)"><select id="pa"><option value="">Artiste lié (facultatif)</option>${(ar.data||[]).map(a=>`<option value="${a.id}">${E(a.name)}</option>`).join('')}</select><input id="pl" placeholder="Lien (facultatif)"><p class="m">Image</p><input id="pi" type="file" accept="image/*"><p class="m">Du</p><input id="p1" type="date" value="${today()}"><p class="m">Au</p><input id="p2" type="date" value="${end}"><button class="btn" data-padd>Publier</button>
  <h2>Promotions</h2>${(pm.data||[]).map(p=>`<div class="row"><div class="tx"><b>${E(p.title)}</b><span>${p.kind} · ${p.starts_on} → ${p.ends_on}</span></div><button class="ic" data-pdel="${p.id}">✕</button></div>`).join('')}`;
  v.onclick=async e=>{const b=e.target.closest('[data-padd],[data-pdel]');if(!b)return;
   try{if(b.dataset.pdel){const r=await SB.from('promos').delete().eq('id',b.dataset.pdel);if(r.error)throw r.error;return go()}
@@ -116,13 +116,13 @@ views.promoadmin=async v=>{
    const r=await SB.from('promos').insert({kind:$('#pk').value,title:t,subtitle:$('#ps').value.trim()||null,artist_id:$('#pa').value||null,link_url:$('#pl').value.trim()||null,image_url:img,starts_on:$('#p1').value,ends_on:$('#p2').value,created_by:user.id});if(r.error)throw r.error;adC.home_banner=null;go('Promotion publiée')}catch(x){toast(x.message)}};
 };
 
-/* ---------- BLING STUDIO : tableau de bord artiste ---------- */
+/* ---------- Tableau de bord artiste : tableau de bord artiste ---------- */
 views.dash=async v=>{
- if(!user){v.innerHTML='<h2>BLING STUDIO</h2>'+needLogin('Connecte-toi pour voir ton tableau de bord.');return}
- let d;try{d=await rpc('studio_dashboard')}catch(e){v.innerHTML='<h2>BLING STUDIO</h2><p class="m">Réservé aux artistes validés. Fais ta demande dans Studio artiste.</p>';return}
- v.innerHTML=`<h2>📈 BLING STUDIO</h2><div class="tl">${tile(N(d.listens_7d),'écoutes validées · 7 jours')+tile(N(d.listens_30d),'écoutes validées · 30 jours')+tile(N(d.listens_total),'écoutes validées · total')+tile(N(d.followers),'abonnés')+tile(N(d.likes),'j’aime')+tile(N(d.comments),'commentaires')}</div>
+ if(!user){v.innerHTML='<h2>Tableau de bord artiste</h2>'+needLogin('Connecte-toi pour voir ton tableau de bord.');return}
+ let d;try{d=await rpc('studio_dashboard')}catch(e){v.innerHTML='<h2>Tableau de bord artiste</h2><p class="m">Réservé aux artistes validés. Fais ta demande dans Studio artiste.</p>';return}
+ v.innerHTML=`<h2>📈 Tableau de bord artiste</h2><div class="tl">${tile(N(d.listens_7d),'écoutes validées · 7 jours')+tile(N(d.listens_30d),'écoutes validées · 30 jours')+tile(N(d.listens_total),'écoutes validées · total')+tile(N(d.followers),'abonnés')+tile(N(d.likes),'j’aime')+tile(N(d.comments),'commentaires')}</div>
  <h2>Revenus (ta part)</h2><div class="tl">${tile(F(d.sales_fcfa),N(d.sales_count)+' vente(s) de titres')+tile(F(d.gifts_fcfa),N(d.gifts_count)+' cadeau(x)')+tile(F(d.tickets_fcfa),N(d.tickets_count)+' billet(s) de concert')+tile(F(d.balance),'solde du portefeuille')}</div>
- <h2>BLING RECORDS</h2>${(d.records||[]).map(r=>`<div class="row"><div class="tx"><b>${RL[r.level][0]} ${RL[r.level][1]}</b><span>${E(r.title)}</span></div></div>`).join('')||'<p class="m">Aucune certification pour l’instant.</p>'}
+ <h2>Records</h2>${(d.records||[]).map(r=>`<div class="row"><div class="tx"><b>${RL[r.level][0]} ${RL[r.level][1]}</b><span>${E(r.title)}</span></div></div>`).join('')||'<p class="m">Aucune certification pour l’instant.</p>'}
  <button class="btn s" data-go="wallet">💰 Portefeuille et retraits</button><button class="btn s" data-go="studio">🎤 Studio artiste</button>`;
 };
 
@@ -135,7 +135,7 @@ views.pilot=async v=>{
   SB.from('contracts').select('version,accepted_at,artists(name)').order('accepted_at',{ascending:false}).limit(15),
   SB.from('ledger_entries').select('kind,direction,amount_fcfa,created_at').order('created_at',{ascending:false}).limit(15)]);
  const RO=['user','artist','moderator','editor','admin'];
- v.innerHTML=`<h2>🧭 Pilotage BLING MONEY MUSIC</h2><div class="tl">${[[N(d.users),'comptes'],[N(d.artists),'artistes pro'],[N(d.applications_pending),'dossiers artistes'],[N(d.tracks_pending),'titres à vérifier'],[N(d.concerts_pending),'concerts à valider'],[N(d.ads_pending),'pubs à valider'],[N(d.reports_open),'signalements'],[N(d.withdrawals_pending)+' · '+F(d.withdrawals_pending_fcfa),'retraits en attente'],[F(d.platform_balance),'commissions'],[F(d.deposits_fcfa),'dépôts reçus'],[N(d.listens_7d),'écoutes validées · 7 j']].map(x=>tile(...x)).join('')}</div>
+ v.innerHTML=`<h2>🧭 Pilotage ODIMBU</h2><div class="tl">${[[N(d.users),'comptes'],[N(d.artists),'artistes pro'],[N(d.applications_pending),'dossiers artistes'],[N(d.tracks_pending),'titres à vérifier'],[N(d.concerts_pending),'concerts à valider'],[N(d.ads_pending),'pubs à valider'],[N(d.reports_open),'signalements'],[N(d.withdrawals_pending)+' · '+F(d.withdrawals_pending_fcfa),'retraits en attente'],[F(d.platform_balance),'commissions'],[F(d.deposits_fcfa),'dépôts reçus'],[N(d.listens_7d),'écoutes validées · 7 j']].map(x=>tile(...x)).join('')}</div>
  <div class="tl">${[['mod','🛡 Modération'],['finance','📊 Finances'],['cinadmin','🎞 Cinéma'],['promoadmin','🖼 Promotions'],['ads','📣 Publicités'],['awards','🏅 Awards'],['admin','📝 Éditorial et titres'],['charts','🏆 Classements'],['audioaudit','🔊 Audit audio'],['plansadmin','💳 Abonnements et commissions'],['distadmin','📦 Distribution']].map(([k,n])=>`<div class="tile" data-go="${k}"><b>${n}</b></div>`).join('')}</div>
  <h2>Comptes</h2><input id="uq" type="search" placeholder="Rechercher un e-mail ou un nom" value="${E(q)}">${(us.data||[]).map(u=>`<div class="row"><div class="tx"><b>${E(u.display_name||u.email)}</b><span>${E(u.email)}</span></div><select data-urole="${u.id}" style="width:120px">${RO.map(r=>`<option ${r===u.role?'selected':''}>${r}</option>`).join('')}</select></div>`).join('')}
  <details><summary class="m">Contrats signés</summary>${(ct.data||[]).map(c=>`<p class="m" style="padding:2px 0">${E(c.artists?.name)} · ${c.version} · ${new Date(c.accepted_at).toLocaleDateString('fr-FR')}</p>`).join('')||'<p class="m">Aucun.</p>'}</details>

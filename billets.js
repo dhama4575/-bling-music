@@ -1,4 +1,4 @@
-/* BLING MONEY MUSIC v3 : billets électroniques (QR code), ventes de l'organisateur, contrôle à l'entrée */
+/* ODIMBU v3 : billets électroniques (QR code), ventes de l'organisateur, contrôle à l'entrée */
 (()=>{
 const E=esc,F=n=>Number(n||0).toLocaleString('fr-FR')+' FCFA';
 const D=d=>new Date(d).toLocaleString('fr-FR',{dateStyle:'full',timeStyle:'short'});
@@ -30,7 +30,7 @@ views.concertpro=async v=>{
  const {data,error}=await SB.rpc('my_concert_sales');if(error)throw error;const l=data||[];
  const T0=l.reduce((a,c)=>({s:a.s+Number(c.sold),e:a.e+Number(c.entered),g:a.g+Number(c.gross),o:a.o+Number(c.organizer_share),p:a.p+Number(c.platform_share)}),{s:0,e:0,g:0,o:0,p:0});
  const tl=(a,b)=>`<div class="tile" style="cursor:default"><b>${a}</b><span>${b}</span></div>`;
- v.innerHTML=`<h2>🎫 Billetterie organisateur</h2><div class="tl">${tl(T0.s,'billets vendus')+tl(T0.e,'entrées validées')+tl(F(T0.o),'ta part (après commission)')+tl(F(T0.p),'commission BLING')}</div>
+ v.innerHTML=`<h2>🎫 Billetterie organisateur</h2><div class="tl">${tl(T0.s,'billets vendus')+tl(T0.e,'entrées validées')+tl(F(T0.o),'ta part (après commission)')+tl(F(T0.p),'commission ODIMBU')}</div>
  ${l.map(c=>`<div class="tile" style="margin:12px 0;cursor:default"><b>${E(c.title)}</b><span style="white-space:normal">${E(new Date(c.starts_at).toLocaleString('fr-FR',{dateStyle:'medium',timeStyle:'short'}))} · ${{pending:'En attente de validation',approved:'Validé',ended:'Terminé',rejected:'Refusé'}[c.status]} · ${c.price_fcfa?F(c.price_fcfa):'Gratuit'}</span>
   <span style="white-space:normal;color:#ddd;margin-top:6px">${c.sold} vendu(s)${c.capacity?' sur '+c.capacity:''} · ${c.entered} entrée(s) validée(s) · recettes ${F(c.gross)} · ta part ${F(c.organizer_share)} · commission ${F(c.platform_share)}</span>
   ${['approved','ended'].includes(c.status)?`<button class="btn" style="margin-top:10px" data-sc="${c.concert_id}">📷 Contrôler les billets à l’entrée</button>`:''}</div>`).join('')||'<p class="m">Aucun concert pour l’instant.</p>'}

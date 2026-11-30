@@ -1,4 +1,4 @@
-/* BLING MONEY MUSIC v3 : espaces professionnels (label, manager, studio, producteur, ingénieur du son) et messagerie */
+/* ODIMBU v3 : espaces professionnels (label, manager, studio, producteur, ingénieur du son) et messagerie */
 (()=>{
 const E=esc,F=n=>Number(n||0).toLocaleString('fr-FR')+' FCFA';
 const D=d=>new Date(d).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'});
@@ -51,7 +51,7 @@ views.prohub=async v=>{
    <input data-f="st" placeholder="Nouveau service (ex : mixage d’un titre)"><input data-f="sp" type="number" placeholder="Prix en FCFA (vide = sur devis)"><button class="btn s" data-sadd="${pid}">Ajouter le service</button>
    <h2>Demandes reçues</h2>${bks.map(b=>`<div class="row"><div class="tx"><b>${E(b.pro_services?.title||'Demande générale')}${b.desired_date?' · '+b.desired_date:''}</b><span style="white-space:normal">${E(b.message||'')} · ${BS[b.status]} · ${D(b.created_at)}</span></div>${b.status==='requested'?`<button class="ic" data-bans="${b.id}|1">✓</button><button class="ic" data-bans="${b.id}|0">✕</button>`:''}</div>`).join('')||'<p class="m">Aucune demande.</p>'}`;
    if(['label','manager'].includes(p.kind))c+=`<h2>Artistes accompagnés</h2>${lks.map(l=>`<div class="row"><div class="tx"><b>${E(l.artists?.name)}</b><span>${l.status==='accepted'?'Accompagnement accepté':'Invitation en attente de réponse'}</span></div>${l.status==='accepted'?`<button class="ic" data-pst="${l.artist_id}">📊</button>`:''}<button class="ic" data-lend="${l.id}">✕</button></div><div id="st-${l.artist_id}"></div>`).join('')||'<p class="m">Aucun artiste pour l’instant.</p>'}
-    <input data-f="qa" placeholder="Rechercher un artiste BLING à inviter"><button class="btn s" data-qa="${pid}">Rechercher</button><div class="qres"></div>
+    <input data-f="qa" placeholder="Rechercher un artiste ODIMBU à inviter"><button class="btn s" data-qa="${pid}">Rechercher</button><div class="qres"></div>
     <p class="m" style="font-size:12px">L’artiste doit accepter ton invitation avant que tu voies ses statistiques. La gestion des contrats label-artiste est à développer.</p>`;
   }
   return c+'</div>'}).join('');

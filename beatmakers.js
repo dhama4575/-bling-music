@@ -1,4 +1,4 @@
-/* BLING MONEY MUSIC v3 : rubrique Beatmakers (marketplace d'instrumentales) */
+/* ODIMBU v3 : rubrique Beatmakers (marketplace d'instrumentales) */
 (()=>{
 const E=esc,F=n=>Number(n||0).toLocaleString('fr-FR')+' FCFA',D=d=>new Date(d).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'});
 const rpc=async(f,a)=>{const {data,error}=await SB.rpc(f,a);if(error)throw error;return data};
@@ -27,7 +27,7 @@ views.beats=async v=>{
  <div class="seg"><button data-bgo="bmstudio">🎚 Mon espace beatmaker</button></div><input id="bq" type="search" placeholder="Titre, genre, ambiance…" value="${E(bq)}">
  <div class="chips"><button data-bg="" style="${bg?'':'border-color:var(--g);color:var(--g2)'}">Tous</button>${GEN.map(g=>`<button data-bg="${E(g)}" style="${bg===g?'border-color:var(--g);color:var(--g2)':''}">${E(g)}</button>`).join('')}</div>`+
  ((bm.data||[]).length?`<h2>Beatmakers</h2><div class="hs">${bm.data.map(b=>`<div class="ar" data-bm="${b.id}"><div class="av">${im(b.photo_url)}</div><b>${E(b.name)}${b.verified?' ✔':''}</b><span>Beatmaker</span></div>`).join('')}</div>`:'')+
- `<h2>Instrumentales</h2>`+(l.length?l.map(row).join(''):'<p class="m">Aucune instrumentale publiée pour le moment. Les beatmakers validés par BLING MONEY MUSIC publient ici leurs productions.</p>')+
+ `<h2>Instrumentales</h2>`+(l.length?l.map(row).join(''):'<p class="m">Aucune instrumentale publiée pour le moment. Les beatmakers validés par ODIMBU publient ici leurs productions.</p>')+
  ((mine.data||[]).length?`<h2>Mes achats</h2>${mine.data.map(o=>`<div class="row"><div class="tx"><b>${E(o.beats?.title)}</b><span>${LIC[o.license_kind]?.[0]||''} · ${E(o.beats?.beatmakers?.name)} · ${F(o.price_fcfa)}</span></div><button class="ic" data-bdl="${E(o.beats?.full_path)}" aria-label="Télécharger">⇩</button></div>`).join('')}`:'');
  $('#bq').onchange=e=>{bq=e.target.value;render()}};
 
@@ -53,7 +53,7 @@ views.bmstudio=async v=>{
  const bm=(await SB.from('beatmakers').select('*').eq('user_id',user.id).maybeSingle()).data;
  let h='<h2>🎚 Espace beatmaker</h2>';
  if(!bm)h+=`<p class="m">Présente ton identité artistique. Ton profil est validé par l’équipe avant de pouvoir vendre.</p><input id="bn" placeholder="Nom de beatmaker / producteur"><input id="bc" placeholder="Ville ou pays"><textarea id="bb" rows="4" placeholder="Ton univers, tes influences, tes réalisations…"></textarea><p class="m">Photo ou logo</p><input id="bp" type="file" accept="image/*"><button class="btn" data-bapply>Envoyer ma demande</button><p class="m" id="bmsg"></p>`;
- else if(bm.status==='pending')h+='<p class="m">✓ Ta demande est en cours d’examen par l’équipe BLING MONEY MUSIC.</p>';
+ else if(bm.status==='pending')h+='<p class="m">✓ Ta demande est en cours d’examen par l’équipe ODIMBU.</p>';
  else if(bm.status==='rejected')h+=`<p class="m">Ta demande a été refusée${bm.note?' : '+E(bm.note):''}.</p>`;
  else{
   const [gs,bt,od,ms]=await Promise.all([Promise.resolve(null),SB.from('beats').select('id,title,status,exclusive_sold,beat_licenses(kind,price_fcfa)').eq('beatmaker_id',bm.id).order('created_at',{ascending:false}),
@@ -63,7 +63,7 @@ views.bmstudio=async v=>{
   const gain=(od.data||[]).reduce((s,x)=>s+Number(x.seller_share),0);
   h+=`<div class="tile" style="cursor:default"><b>${E(bm.name)}${bm.verified?' ✔':''}</b><span>${(bt.data||[]).length} production(s) · ${(od.data||[]).length} commande(s) · ${F(gain)} reçus (ta part, après commission)</span></div>
   <textarea id="bb" rows="3" placeholder="Biographie">${E(bm.bio)}</textarea><input id="bc" placeholder="Ville ou pays" value="${E(bm.city)}"><input id="bp" type="file" accept="image/*"><button class="btn s" data-bsave>Enregistrer mon profil</button>
-  <h2>Publier une instrumentale</h2><p class="m" style="font-size:12px">Ajoute un extrait court (90 secondes maximum) pour l’écoute publique, et le fichier complet, livré seulement après achat. Un modérateur valide chaque instrumentale. Tu fixes tes tarifs : BLING MONEY MUSIC garde 30 % de chaque vente.</p>
+  <h2>Publier une instrumentale</h2><p class="m" style="font-size:12px">Ajoute un extrait court (90 secondes maximum) pour l’écoute publique, et le fichier complet, livré seulement après achat. Un modérateur valide chaque instrumentale. Tu fixes tes tarifs : ODIMBU garde 30 % de chaque vente.</p>
   <input id="xt" placeholder="Titre"><select id="xg">${GEN.map(g=>`<option>${E(g)}</option>`).join('')}</select><input id="xm" placeholder="Ambiance (sombre, festif, mélancolique…)"><input id="xb" type="number" placeholder="BPM"><input id="xk" placeholder="Tonalité (ex : Am)"><p class="m">Pochette</p><input id="xc" type="file" accept="image/*"><p class="m">Extrait (écoute publique)</p><input id="xp" type="file" accept="audio/*,.mp3,.m4a,.wav"><p class="m">Fichier complet (privé)</p><input id="xf" type="file" accept="audio/*,.mp3,.m4a,.wav,.zip"><p class="m">Tes tarifs en FCFA (laisse vide une licence que tu ne proposes pas, 100 minimum)</p><input id="x1" type="number" placeholder="Basique"><input id="x2" type="number" placeholder="Premium"><input id="x3" type="number" placeholder="Exclusive"><label class="m"><input id="xr" type="checkbox" style="width:auto"> Je suis l’auteur de cette instrumentale et je détiens tous les droits (création humaine, sans sample non autorisé)</label><button class="btn" data-bpub>Envoyer pour validation</button><p class="m" id="bmsg"></p>
   <h2>Mes productions</h2>${(bt.data||[]).map(b=>`<div class="row"><div class="tx"><b>${E(b.title)}</b><span>${{pending:'En attente de validation',approved:'Publiée',rejected:'Refusée'}[b.status]}${b.exclusive_sold?' · vendue en exclusivité':''} · ${(b.beat_licenses||[]).map(l=>LIC[l.kind][0]+' '+F(l.price_fcfa)).join(' / ')}</span></div></div>`).join('')||'<p class="m">Aucune production.</p>'}
   <h2>Commandes reçues</h2>${(od.data||[]).map(o=>`<div class="row"><div class="tx"><b>${E(o.beats?.title)} · ${LIC[o.license_kind]?.[0]||''}</b><span>${D(o.created_at)} · ${F(o.price_fcfa)} (ta part : ${F(o.seller_share)})</span></div></div>`).join('')||'<p class="m">Aucune commande pour l’instant.</p>'}

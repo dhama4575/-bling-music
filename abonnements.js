@@ -1,4 +1,4 @@
-/* BLING MONEY MUSIC v3 : abonnements Premium, plans, commissions configurables */
+/* ODIMBU v3 : abonnements Premium, plans, commissions configurables */
 (()=>{
 const E=esc,F=n=>Number(n||0).toLocaleString('fr-FR')+' FCFA';
 const rpc=async(f,a)=>{const {data,error}=await SB.rpc(f,a);if(error)throw error;return data};
@@ -24,12 +24,12 @@ views.premium=async v=>{
  const {data:pl,error}=await SB.from('plans').select('*').order('sort');
  if(error){v.innerHTML='<h2>Premium</h2><p class="m">Les abonnements ne sont pas encore activés sur ce serveur.</p>';return}
  const prem=window.PLAN!=='free';
- v.innerHTML=`<div class="prem big"><span class="k">BLING PREMIUM</span><b>Ta musique, sans interruption.</b><span>Écoute sans publicité et soutiens directement les artistes de la plateforme.</span></div>`+
+ v.innerHTML=`<div class="prem big"><span class="k">ODIMBU Premium</span><b>Ta musique, sans interruption.</b><span>Écoute sans publicité et soutiens directement les artistes de la plateforme.</span></div>`+
  (prem&&SUB?`<div class="tile" style="cursor:default;margin:12px 0"><b>★ Abonnement ${E((pl||[]).find(p=>p.code===SUB.plan_code)?.name||'')} ${SUB.status==='cancelled'?'(annulé)':'actif'}</b><span style="white-space:normal">${SUB.status==='cancelled'?'Accès jusqu’au ':'Valable jusqu’au '}${dt(SUB.expires_at)}${SUB.auto_renew?' · renouvellement automatique activé':''}</span>
    <div class="seg" style="margin-top:10px">${SUB.status==='active'?`<button data-sar="${SUB.auto_renew?0:1}">${SUB.auto_renew?'Désactiver le renouvellement':'Activer le renouvellement'}</button><button data-scancel>Annuler l’abonnement</button>`:''}</div></div>`:'')+
  (pl||[]).map(p=>`<div class="tile" style="cursor:default;margin:12px 0"><b style="font-size:19px">${E(p.name)} · ${p.price_month_fcfa?F(p.price_month_fcfa)+' / mois':'0 FCFA'}${!p.active&&p.code!=='free'?' · bientôt':''}</b>${(PERKS[p.code]||[]).map(x=>`<span style="white-space:normal;color:#ddd;margin-top:6px">${x[0]} ${E(x[1])}</span>`).join('')}
    ${p.code!=='free'&&p.active?`<div class="seg" style="margin-top:12px">${[1,3,12].map(m=>`<button data-ssub="${p.code}|${m}|${p.price_month_fcfa*m}">${m} mois · ${F(p.price_month_fcfa*m)}</button>`).join('')}</div>`:''}</div>`).join('')+
- `<p class="m" style="font-size:12px">Paiement avec ton portefeuille BLING WALLET (un mois = 30 jours). Tu peux annuler à tout moment : l’accès reste ouvert jusqu’à la fin de la période payée. Pas de remboursement automatique de la période en cours.</p><button class="btn s" data-go="wallet">💰 Aller au portefeuille</button>`;
+ `<p class="m" style="font-size:12px">Paiement avec ton portefeuille ODIMBU (un mois = 30 jours). Tu peux annuler à tout moment : l’accès reste ouvert jusqu’à la fin de la période payée. Pas de remboursement automatique de la période en cours.</p><button class="btn s" data-go="wallet">💰 Aller au portefeuille</button>`;
  v.onclick=async e=>{const b=e.target.closest('[data-ssub],[data-sar],[data-scancel]');if(!b)return;const d=b.dataset;
   try{if(d.ssub){if(!user)return toast('Connecte-toi pour t’abonner');const [c,m,p]=d.ssub.split('|');if(!confirm('Payer '+F(p)+' pour '+m+' mois, avec ton portefeuille ?'))return;await rpc('subscribe',{p_plan:c,p_months:+m});window.PLAN=null;adReset();go('Bienvenue dans Premium ★')}
    else if(d.sar!==undefined){await rpc('set_auto_renew',{p_on:d.sar==='1'});window.PLAN=null;go()}

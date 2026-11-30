@@ -1,4 +1,4 @@
-/* BLING MONEY MUSIC v3 : lecteur persistant, diagnostic et audit audio */
+/* ODIMBU v3 : lecteur persistant, diagnostic et audit audio */
 (()=>{
 const E=esc;
 const S=(d,f)=>`<svg viewBox="0 0 24 24" width="22" height="22" ${f?'fill="currentColor"':'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"'}>${d}</svg>`;
@@ -51,7 +51,7 @@ async function auditOne(t){const r={t,iss:[],ok:true};
 views.audioaudit=async v=>{
  if(!isMod()){v.innerHTML='<p class="m">Accès réservé.</p>';return}
  const {data,error}=await SB.from('tracks').select('id,title,audio_path,duration_seconds,cover_url,artists(name)').eq('status','approved').order('published_at',{ascending:false}).limit(60);if(error)throw error;
- v.innerHTML=`<h2>🔊 Audit du système audio</h2><p class="m">Vérifie ${(data||[]).length} titre(s) du catalogue BLING : fichier présent, type de fichier, lecture réelle dans ton navigateur, durée et pochette.</p><button class="btn" id="aud">Lancer l’audit</button><p class="m" id="aup"></p><div id="aur"></div>`;
+ v.innerHTML=`<h2>🔊 Audit du système audio</h2><p class="m">Vérifie ${(data||[]).length} titre(s) du catalogue ODIMBU : fichier présent, type de fichier, lecture réelle dans ton navigateur, durée et pochette.</p><button class="btn" id="aud">Lancer l’audit</button><p class="m" id="aup"></p><div id="aur"></div>`;
  $('#aud').onclick=async()=>{const b=$('#aud'),R=$('#aur');b.disabled=true;R.innerHTML='';let n=0,bad=0,i=0;const q=[...(data||[])];
   const w=async()=>{while(q.length){const t=q.shift(),r=await auditOne(t);n++;if(r.iss.length)bad++;$('#aup').textContent=n+' / '+(data||[]).length+' vérifié(s)';
    if(r.iss.length)R.insertAdjacentHTML('beforeend',`<div class="tile" style="margin:8px 0;cursor:default"><b>${r.ok?WA:KO} ${E(t.title)}</b><span style="white-space:normal">${E(t.artists?.name||'')}</span>${r.iss.map(s=>`<span style="white-space:normal;color:#ddd;margin-top:4px">${E(s)}</span>`).join('')}</div>`)}};

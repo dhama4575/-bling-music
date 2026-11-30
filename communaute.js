@@ -1,4 +1,4 @@
-/* BLING MONEY MUSIC v3 : communauté (publications, commentaires, partages, notifications, liens directs) */
+/* ODIMBU v3 : communauté (publications, commentaires, partages, notifications, liens directs) */
 (()=>{
 const E=esc;
 const rpc=async(f,a)=>{const {data,error}=await SB.rpc(f,a);if(error)throw error;return data};
@@ -10,7 +10,7 @@ let FT='recent',PF=null;
 
 /* ---------- Partage (lien direct vers un contenu) ---------- */
 async function share(kind,id,title){const url=location.origin+location.pathname+'#'+kind+'='+id;
- try{if(navigator.share){await navigator.share({title:'BLING MONEY MUSIC',text:title,url});return}}catch(e){if(e.name==='AbortError')return}
+ try{if(navigator.share){await navigator.share({title:'ODIMBU',text:title,url});return}}catch(e){if(e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(url);toast('Lien copié')}catch(e){prompt('Copie ce lien :',url)}}
 function tap(attr,val){const b=document.createElement('button');b.setAttribute(attr,val);b.hidden=true;document.body.appendChild(b);b.click();b.remove()}
 async function deepLink(){const h=new URLSearchParams(location.hash.slice(1));if(![...h.keys()].length)return;

@@ -1,0 +1,11 @@
+/* ODIMBU : menu du Profil, organisé par thèmes (remplace la longue liste de boutons) */
+(()=>{
+const row=(go,icon,label,sub)=>`<button class="mrow" data-go="${go}">${ic(icon)}<span class="ml"><b>${label}</b>${sub?`<small>${sub}</small>`:''}</span>${ic('chevron')}</button>`;
+window.profileMenu=()=>{
+ const r=profile?.role,adm=r==='admin',mod=typeof isMod==='function'&&isMod(),art=['artist','admin'].includes(r),ed=typeof isEd==='function'&&isEd();
+ const g=(t,rows)=>rows.length?`<section class="mg"><h3>${t}</h3><div class="mc">${rows.join('')}</div></section>`:'';
+ return g('Mon compte',[row('premium','star','ODIMBU Premium','Abonnement et avantages'),row('wallet','wallet','Portefeuille','Solde, achats, retraits'),row('tickets','ticket','Mes billets','Billets électroniques et QR codes'),row('inbox','mail','Messages'),row('notifs','bell','Notifications')])+
+  g('Créer et vendre',[row('studio','mic','Studio artiste','Publier singles et albums'),art?row('dash','chart','Tableau de bord artiste','Écoutes, revenus, certifications'):'',art?row('distrib','disc','Distribution musicale','Préparer mes sorties'):'',row('bmstudio','sliders','Espace beatmaker','Instrumentales et licences'),row('prohub','users','Espace professionnel','Label, manager, studio…'),art?row('concertpro','ticket','Billetterie organisateur','Ventes et contrôle des entrées'):'',row('ads','megaphone','Publicité','Réserver un espace')].filter(Boolean))+
+  g('Découvrir',[row('concerts','calendar','Concerts et billets'),row('charts','trophy','Classements et records'),row('awards','award','BLING AWARDS'),row('feed','message','Communauté'),row('pros','building','Annuaire des professionnels'),row('cine','film','Cinéma')])+
+  g('Administration',[ed&&!adm?row('admin','settings','Espace éditorial'):'',adm?row('pilot','compass','Pilotage'):'',adm?row('admin','settings','Gestion éditoriale et titres'):'',mod?row('mod','shield','Modération'):'',mod?row('promoadmin','image','Promotions'):'',mod?row('cinadmin','film','Gestion du cinéma'):'',mod?row('distadmin','package','Dossiers de distribution'):'',adm?row('finance','chart','Finances'):'',adm?row('plansadmin','card','Abonnements et commissions'):'',mod?row('audioaudit','volume','Audit audio'):''].filter(Boolean))};
+})();
