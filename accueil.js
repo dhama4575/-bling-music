@@ -29,8 +29,9 @@ views.home=async v=>{
   SB.from('plans').select('price_month_fcfa').eq('code','premium').eq('active',true).maybeSingle().then(r=>r.data||[]),
   ytSearch('nouveau clip officiel afrobeat'),
   SB.from('concerts').select('id,title,starts_at,venue,mode,price_fcfa').eq('status','approved').gte('starts_at',new Date().toISOString()).order('starts_at').limit(5).then(r=>r.data||[]),
-  SB.from('beatmakers').select('id,name,photo_url,verified').eq('status','approved').order('created_at',{ascending:false}).limit(12).then(r=>r.data||[])];
- const [own,tr,afro,ama,gos,gab,pop,hip,rnb,fil,arts,rels,hh,bts,pp,clips,cons,bms]=(await Promise.allSettled(jobs)).map(x=>x.value||[]);
+  SB.from('beatmakers').select('id,name,photo_url,verified').eq('status','approved').order('created_at',{ascending:false}).limit(12).then(r=>r.data||[]),
+  SB.from('dl_items').select('id,title,kind,cover_url,artist_name,seller_name,download_mode,price_fcfa,promo_until').eq('status','approved').order('created_at',{ascending:false}).limit(12).then(r=>r.data||[])];
+ const [own,tr,afro,ama,gos,gab,pop,hip,rnb,fil,arts,rels,hh,bts,pp,clips,cons,bms,dls]=(await Promise.allSettled(jobs)).map(x=>x.value||[]);
  if(!own.length&&!tr.length){v.innerHTML='<h1 class="gt" id="gt">'+gtxt()+'</h1><p class="m">Impossible de charger la musique. Vérifie ta connexion Internet, ou ouvre Bibliothèque puis Ma musique hors ligne.</p>';return}
  const isP=['premium','family'].includes(window.PLAN);
  /* Bienvenue : uniquement Bonjour ou Bonsoir, selon l'heure locale, sans nom ni adresse e-mail */
@@ -66,6 +67,9 @@ views.home=async v=>{
  h+=sect('Musiques gabonaises','Sons de chez nous',gab.length?rail(gab,'ga'):'');
  h+=sect('Découvertes internationales','Pop, hip-hop et R&B du monde entier',intl.length?rail(intl,'intl'):'');
  h+=clips&&clips.length?vsec('Nouveaux clips',clips):'';
+ const dlTag=i=>i.download_mode==='free'||(i.download_mode==='promo_free'&&new Date(i.promo_until)>Date.now())?'Gratuit':i.download_mode==='premium'?'Premium':Number(i.price_fcfa).toLocaleString('fr-FR')+' FCFA';
+ const dlH=dls.length?`<div class="hs">${dls.map((i,k)=>`<div class="card" data-dli="${i.id}" style="animation-delay:${Math.min(k,8)*60}ms"><div class="cv">${i.cover_url?`<img src="${E(i.cover_url)}" loading="lazy" alt="" onerror="this.remove()">`:''}</div><b>${E(i.title)}</b><span>${E(i.artist_name||i.seller_name||'')} · ${dlTag(i)}</span></div>`).join('')}</div>`:'';
+ h+=sect('ODIMBU Download','Télécharge légalement musiques et vidéos',dlH||`<div class="mc"><button class="mrow" data-go="download">${ic('download')}<span class="ml"><b>Découvrir ODIMBU Download</b><small>Contenus gratuits et payants, avec l’accord des ayants droit</small></span>${ic('chevron')}</button></div>`,'download');
  h+=sect('Concerts à venir','',conH,'concerts');
  h+=sect('Beatmakers à découvrir','Instrumentales à écouter et à acheter',(bmH||'')+(btH||''),'beats');
  if(!isP&&pp&&pp.price_month_fcfa)h+=`<div class="prem" data-go="premium" style="margin-top:26px"><span class="k">ODIMBU PREMIUM</span><b>Ta musique, sans publicité.</b><span>Dès ${Number(pp.price_month_fcfa).toLocaleString('fr-FR')} FCFA par mois. Annulation possible à tout moment.</span><span class="cta">Découvrir Premium</span></div>`;

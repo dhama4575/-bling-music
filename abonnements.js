@@ -39,7 +39,7 @@ views.premium=async v=>{
 const adReset=()=>{try{if(typeof adC!=='undefined')Object.keys(adC).forEach(k=>adC[k]=null)}catch(e){}};
 
 /* ---------- Administration : abonnements, plans et commissions ---------- */
-const SN={music_commission_pct:'Commission sur la vente de musique (%)',gift_commission_pct:'Commission sur les cadeaux virtuels (%)',concert_commission_pct:'Commission sur les billets de concert (%)',beat_commission_pct:'Commission sur les instrumentales (%)',min_withdrawal_fcfa:'Retrait minimum (FCFA)'};
+const SN={music_commission_pct:'Commission sur la vente de musique (%)',gift_commission_pct:'Commission sur les cadeaux virtuels (%)',concert_commission_pct:'Commission sur les billets de concert (%)',beat_commission_pct:'Commission sur les instrumentales (%)',download_commission_pct:'Commission sur les téléchargements (%)',min_withdrawal_fcfa:'Retrait minimum (FCFA)'};
 views.plansadmin=async v=>{
  if(profile?.role!=='admin'){v.innerHTML='<p class="m">Accès réservé à l’administrateur.</p>';return}
  const [st,pl,ov]=await Promise.all([SB.rpc('admin_settings'),SB.from('plans').select('*').order('sort'),SB.rpc('subscriptions_overview')]);
