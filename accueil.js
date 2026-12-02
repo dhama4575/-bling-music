@@ -74,6 +74,7 @@ views.home=async v=>{
  h+=sect('Beatmakers à découvrir','Instrumentales à écouter et à acheter',(bmH||'')+(btH||''),'beats');
  if(!isP&&pp&&pp.price_month_fcfa)h+=`<div class="prem" data-go="premium" style="margin-top:26px"><span class="k">ODIMBU PREMIUM</span><b>Ta musique, sans publicité.</b><span>Dès ${Number(pp.price_month_fcfa).toLocaleString('fr-FR')} FCFA par mois. Annulation possible à tout moment.</span><span class="cta">Découvrir Premium</span></div>`;
  h+=vsec('Cinéma · films gratuits',fil);
+ h+=`<div class="mc" style="margin-top:26px"><button class="mrow" data-go="label">${ic('building')}<span class="ml"><b>Bling Money Music</b><small>Label et maison de production : artistes, productions, actualités</small></span>${ic('chevron')}</button></div>`;
  h+=`<section class="sx"><div class="gc" data-go="cult" style="margin-top:26px"><div class="bgi"></div><b>Culture et patrimoine du Gabon</b><span>Légendes, histoire, musiques et danses traditionnelles, patrimoine.</span></div><div class="gr"></div></section>`;
  h+='<p class="m small" style="text-align:center;margin-top:18px">Musique sur Internet fournie par Audius (écoute uniquement).</p>';
  v.innerHTML=h;

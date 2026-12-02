@@ -55,7 +55,7 @@ views.dlitem=async v=>{
  <h2>Télécharger</h2>${act}
  <h2>Formats</h2>${files.map(f=>`<p class="m" style="padding:3px 0">${E(f.label)}${f.size_bytes?' · '+sz(f.size_bytes):''}</p>`).join('')||'<p class="m">Aucun format.</p>'}
  <details style="margin-top:18px"><summary class="m" style="cursor:pointer">Conditions d’utilisation</summary><p class="dl-note" style="white-space:pre-wrap;margin-top:8px">${E(i.conditions)}</p></details>
- <p class="dl-note" style="margin-top:14px">Contenu mis à disposition par ${E(i.seller_name)}, qui garantit détenir les droits ou une autorisation valable. Les fichiers sont protégés : le lien de téléchargement est temporaire et personnel.</p>`;
+ <p class="dl-note" style="margin-top:14px">Contenu mis à disposition par ${E(i.seller_name)}, qui garantit détenir les droits ou une autorisation valable. Les fichiers sont protégés : le lien de téléchargement est temporaire et personnel.</p><button class="btn s" data-report="dl_item|${i.id}" style="margin-top:12px">Signaler ce contenu</button>`;
  v.onclick=async e=>{const b=e.target.closest('[data-dlget],[data-dlbuy],[data-dlcountry]');if(!b)return;const d=b.dataset;
   try{if(d.dlget){const f=files.find(x=>x.id===d.dlget),path=await rpc('dl_begin',{p_file:d.dlget});const {data,error}=await SB.storage.from('downloads').createSignedUrl(path,300,{download:true});if(error)throw error;window.location.href=data.signedUrl;toast('Téléchargement lancé')}
    else if(d.dlbuy){const [id,p]=d.dlbuy.split('|');if(!confirm('Acheter ce contenu pour '+F(p)+' avec ton portefeuille ?'))return;await rpc('buy_download',{p_item:id});go('Achat confirmé : tu peux télécharger')}
