@@ -555,7 +555,7 @@ async adminTracks(v){if(profile?.role!=='admin'){v.innerHTML='<p class="m">Accè
  $('#af').onchange=e=>{const f=e.target.files[0];$('#afn').textContent=f?'✓ '+f.name+' ('+(f.size/1048576).toFixed(1)+' Mo)':'Aucun fichier choisi'};
  $('#as').onclick=publish}
 };
-async function render(){clearInterval(hT);const v=$('#view');$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab||(['admin','studio','mod','wallet','concerts','cine','cinadmin','finance','ads','dash','pilot','promoadmin','audioaudit','premium','plansadmin','prohub','pros','pro','inbox','tickets','concertpro','scan','distrib','distedit','distadmin','notifs','dllib','dlseller','dladmin','reports','perms'].includes(tab)&&b.dataset.tab==='me')||(['charts','awards','artist','feed','label'].includes(tab)&&b.dataset.tab==='home')||(['beatmaker','bmstudio'].includes(tab)&&b.dataset.tab==='beats')||(['download','dlitem'].includes(tab)&&b.dataset.tab==='explore')||(tab==='dl'&&b.dataset.tab==='lib')));v.innerHTML='<p class="m">Chargement…</p>';
+async function render(){clearInterval(hT);const v=$('#view');$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab||(['admin','studio','mod','wallet','concerts','cine','cinadmin','finance','ads','dash','pilot','promoadmin','audioaudit','premium','plansadmin','prohub','pros','pro','inbox','tickets','concertpro','scan','distrib','distedit','distadmin','notifs','dllib','dlseller','dladmin','reports','perms','diag'].includes(tab)&&b.dataset.tab==='me')||(['charts','awards','artist','feed','label'].includes(tab)&&b.dataset.tab==='home')||(['beatmaker','bmstudio'].includes(tab)&&b.dataset.tab==='beats')||(['download','dlitem'].includes(tab)&&b.dataset.tab==='explore')||(tab==='dl'&&b.dataset.tab==='lib')));v.innerHTML='<p class="m">Chargement…</p>';
  try{await views[tab](v)}catch(e){v.innerHTML=`<p class="m">Erreur : ${esc(e.message)}</p>`}v.insertAdjacentHTML('beforeend',FOOT())}
 
 async function ownSearch(q){const [a,g]=await Promise.all([SB.from('artists').select('id').eq('status','approved').ilike('name',`%${q}%`),SB.from('genres').select('id').ilike('name',`%${q}%`)]);
@@ -681,5 +681,6 @@ if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWor
 <script src="download.js"></script>
 <script src="moderation.js"></script>
 <script src="label.js"></script>
+<script src="diagnostic.js"></script>
 <script src="plateforme.js"></script>
 <script src="navigation.js"></script></body></html>
